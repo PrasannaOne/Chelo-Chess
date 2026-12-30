@@ -1,0 +1,43 @@
+name: Install Chelo-Chess from Chelo-Chess.zip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Chelo-Chess.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and unpack Chelo-Chess.zip
+        run: |
+          set -euo pipefail
+          test -f Chelo-Chess.zip
+          python3 - << 'PYEOF'
+          import stat, zipfile
+          with zipfile.ZipFile('Chelo-Chess.zip', 'r') as zf:
+              for info in zf.infolist():
+                  name = info.filename
+                  assert not name.startswith('/') and '..' not in name.split('/') and '\x00' not in name, f'Unsafe path: {name}'
+                  assert not stat.S_ISLNK(info.external_attr >> 16), f'Symlink blocked: {name}'
+                  assert not name.startswith('.github/workflows/'), f'Workflow overwrite blocked: {name}'
+          PYEOF
+          unzip -o Chelo-Chess.zip
+          rm -f Chelo-Chess.zip
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Chelo-Chess showcase and starter mod pack"
+            git push origin HEAD:main
+          fi
