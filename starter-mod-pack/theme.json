@@ -1,0 +1,11 @@
+{
+  "name": "My Chelo Pack",
+  "author": "",
+  "description": "Custom piece, board, and color pack for Chelo.",
+  "bg": "#0c0a14",
+  "panel": "#151222",
+  "panel2": "#1d1830",
+  "accent": "#b794f4",
+  "light": "#e4e4ea",
+  "dark": "#2b2b33"
+}
