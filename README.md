@@ -2,7 +2,7 @@
 
 # Chelo — Offline-First Chess Companion
 
-**An ad-free, offline-first chess companion for web (PWA) and Android (`dev.prasannaone.chelo`) — built from scratch by solo developer [Prasanna Venkatachalam](https://prasannaone.github.io/).**
+**An ad-free, offline-first chess companion for web (PWA) and Android (`dev.prasannaone.chelo`) — built from scratch by solo developer [Prasanna](https://prasannaone.github.io/).**
 
 [**Play at chelo.in**](https://chelo.in/) · [**Google Play**](https://play.google.com/store/apps/details?id=dev.prasannaone.chelo) · [**Offline Game Review**](https://chelo.in/review) · [**CheloFlips**](https://chelo.in/flips/) · [**Benchmarks**](https://chelo.in/benchmarks) · [**Discord**](https://discord.gg/JCm6Jc2TnZ)
 
