@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a bug in Chelo Web, Android, or CheloFlips
+labels: ["bug"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Device & Browser / App
+      placeholder: e.g. Android 14 (Play Store app), iPhone Safari, Chrome Desktop
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ...\n2. Tap ...\n3. See error"
+    validations:
+      required: false

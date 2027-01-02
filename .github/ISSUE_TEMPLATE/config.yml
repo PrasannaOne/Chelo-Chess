@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security, Privacy & Account Support
+    url: mailto:support@chelo.in
+    about: Report security vulnerabilities, privacy concerns, or billing/account issues privately.
+  - name: CheloFlips Copyright / Takedown
+    url: https://chelo.in/flips/?takedown=1
+    about: Submit a copyright or content takedown request for a CheloFlips pack.
+  - name: Chelo Discord Community
+    url: https://discord.gg/JCm6Jc2TnZ
+    about: Share custom mod packs, chat with players, or ask quick questions.

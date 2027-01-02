@@ -1,0 +1,18 @@
+name: Feature or Mod Pack Idea
+description: Suggest an improvement for Chelo, CheloFlips, or the mod pack spec
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      placeholder: What would make Chelo or custom mod packs even better?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Extra context (optional)
+      placeholder: Examples, mockups, or pack links.
+    validations:
+      required: false
