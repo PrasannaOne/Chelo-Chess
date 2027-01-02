@@ -1,3 +1,4 @@
+# WARNING: Hard-locked workflow. Update this file manually on GitHub; Chelo-Chess.zip cannot overwrite .github/workflows/.
 name: Install Chelo-Chess from Chelo-Chess.zip
 
 on:
@@ -17,22 +18,47 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Validate and unpack Chelo-Chess.zip
+      - name: Validate and sync Chelo-Chess.zip (cleanly removing old files)
         run: |
           set -euo pipefail
           test -f Chelo-Chess.zip
           python3 - << 'PYEOF'
-          import stat, zipfile
-          with zipfile.ZipFile('Chelo-Chess.zip', 'r') as zf:
+          import os, shutil, stat, zipfile
+          from pathlib import Path
+
+          root = Path('.').resolve()
+          zip_path = root / 'Chelo-Chess.zip'
+
+          with zipfile.ZipFile(zip_path, 'r') as zf:
               for info in zf.infolist():
                   name = info.filename
                   assert not name.startswith('/') and '..' not in name.split('/') and '\x00' not in name, f'Unsafe path: {name}'
                   assert not stat.S_ISLNK(info.external_attr >> 16), f'Symlink blocked: {name}'
                   assert not name.startswith('.github/workflows/'), f'Workflow overwrite blocked: {name}'
+
+          # Remove old files while preserving .git, .github/workflows, and Chelo-Chess.zip
+          for item in list(root.iterdir()):
+              if item.name in ('.git', 'Chelo-Chess.zip'):
+                  continue
+              if item.name == '.github':
+                  for sub in list(item.iterdir()):
+                      if sub.name == 'workflows':
+                          continue
+                      if sub.is_dir():
+                          shutil.rmtree(sub)
+                      else:
+                          sub.unlink()
+                  continue
+              if item.is_dir():
+                  shutil.rmtree(item)
+              else:
+                  item.unlink()
+
+          with zipfile.ZipFile(zip_path, 'r') as zf:
+              zf.extractall(root)
+          zip_path.unlink()
           PYEOF
-          unzip -o Chelo-Chess.zip
-          rm -f Chelo-Chess.zip
-      - name: Commit unpacked files
+      - name: Commit synced files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
